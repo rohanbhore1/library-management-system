@@ -1,0 +1,81 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// ─── PostgreSQL migration path ─────────────────────────────────────────────
+// To switch from SQLite to PostgreSQL in production, change two lines:
+//   1. provider = "sqlite"  →  provider = "postgresql"
+//   2. DATABASE_URL in .env  →  a valid PostgreSQL connection string
+// Then run: npx prisma migrate deploy
+// On PostgreSQL you can also re-add native enum types for genre and status.
+// Nothing else in this file or the application code changes.
+// ──────────────────────────────────────────────────────────────────────────
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// NOTE: SQLite does not support native enum types in Prisma 5.x.
+// genre and status are stored as plain strings — the TypeScript union types
+// in src/types/index.ts enforce the valid values at the application layer.
+// Switching to PostgreSQL allows native enums; that's a schema-only change.
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  // Derived from email prefix at upsert time — no separate name entry needed
+  name      String
+  createdAt DateTime @default(now())
+
+  checkouts Checkout[]
+}
+
+model Book {
+  id             String   @id @default(cuid())
+  title          String
+  author         String
+  isbn           String   @unique
+  // genre stores one of: FICTION NON_FICTION SCIENCE TECHNOLOGY HISTORY BIOGRAPHY MYSTERY FANTASY
+  genre           String
+  description    String
+  coverImageUrl  String
+  totalCopies    Int
+  // availableCopies is the single source of truth for availability.
+  // It is always between 0 and totalCopies. Decremented on checkout,
+  // incremented on return — both inside transactions for atomicity.
+  availableCopies Int
+  createdAt      DateTime @default(now())
+
+  checkouts Checkout[]
+
+  // These indexes make the three most common query patterns fast:
+  // browsing by genre, filtering available books, and ISBN lookups
+  @@index([genre])
+  @@index([availableCopies])
+  @@index([isbn])
+}
+
+model Checkout {
+  id             String    @id @default(cuid())
+  userId         String
+  bookId         String
+  checkedOutAt   DateTime  @default(now())
+  dueDate        DateTime
+  returnedAt     DateTime?
+  conditionNotes String?
+  // status stores one of: ACTIVE RETURNED OVERDUE
+  status         String    @default("ACTIVE")
+
+  user User @relation(fields: [userId], references: [id])
+  book Book @relation(fields: [bookId], references: [id])
+
+  // Indexes for the two most common Checkout queries:
+  // "what has this user checked out" and "what checkouts exist for this book"
+  @@index([userId])
+  @@index([bookId])
+  @@index([status])
+}

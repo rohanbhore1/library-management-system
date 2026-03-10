@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ──────────────────────────────────────────────────────── */
+/* Loaded via <link> in index.html for performance — no @import here */
+
+/* ─── Design tokens as CSS variables ────────────────────────────────────── */
+/* Having both dark and light values here means Tailwind's dark: classes work,
+   and we can also reference these vars in non-Tailwind CSS when needed. */
+
+:root {
+  /* Dark mode (default) */
+  --bg: #0f0f10;
+  --bg-card: #1a1a1f;
+  --bg-elevated: #222228;
+  --border: #2a2a35;
+  --text: #f1f1f3;
+  --text-muted: #8b8b9e;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --success: #22c55e;
+  --error: #ef4444;
+  --warning: #f59e0b;
+
+  /* Skeleton shimmer gradient */
+  --skeleton-base: #1e1e26;
+  --skeleton-highlight: #2a2a36;
+}
+
+.light {
+  --bg: #fafafa;
+  --bg-card: #ffffff;
+  --bg-elevated: #f4f4f5;
+  --border: #e5e7eb;
+  --text: #0f0f10;
+  --text-muted: #6b7280;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --success: #16a34a;
+  --error: #dc2626;
+  --warning: #d97706;
+
+  --skeleton-base: #e5e7eb;
+  --skeleton-highlight: #f3f4f6;
+}
+
+/* ─── Base resets ────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  /* Smooth theme transitions — 150ms matches our design token */
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Scrollbar styling ──────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Skeleton shimmer animation ─────────────────────────────────────────── */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--skeleton-base) 0%,
+    var(--skeleton-highlight) 50%,
+    var(--skeleton-base) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ─── Focus rings ────────────────────────────────────────────────────────── */
+
+/* Use outline for keyboard nav, not for mouse — accessible but not distracting */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── Monospace for ISBNs and IDs ────────────────────────────────────────── */
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ─── Genre border colors ────────────────────────────────────────────────── */
+/* Left border on book cards — 3px wide, colour communicates genre at a glance */
+
+.genre-border-FICTION       { border-left-color: #6366f1; }
+.genre-border-TECHNOLOGY    { border-left-color: #06b6d4; }
+.genre-border-SCIENCE       { border-left-color: #10b981; }
+.genre-border-HISTORY       { border-left-color: #f59e0b; }
+.genre-border-BIOGRAPHY     { border-left-color: #f97316; }
+.genre-border-MYSTERY       { border-left-color: #a855f7; }
+.genre-border-FANTASY       { border-left-color: #ec4899; }
+.genre-border-NON_FICTION   { border-left-color: #64748b; }
+
+/* ─── Line clamp ─────────────────────────────────────────────────────────── */
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* ─── Modal backdrop ─────────────────────────────────────────────────────── */
+
+.backdrop-blur-sm {
+  backdrop-filter: blur(4px);
+}
+
+/* ─── Transitions ────────────────────────────────────────────────────────── */
+
+/* All interactive elements use the 150ms standard */
+a, button, input, textarea, select {
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}

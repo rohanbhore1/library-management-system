@@ -1,0 +1,14 @@
+{
+  "name": "library-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production-grade Library Management System — check out and return books with a clean, minimal UI",
+  "scripts": {
+    "start": "node setup.js",
+    "stop": "node stop.js",
+    "reset": "node reset.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,41 @@
+# SQLite database files — these are runtime artifacts, not source
+backend/prisma/dev.db
+backend/prisma/dev.db-shm
+backend/prisma/dev.db-wal
+backend/prisma/test.db
+backend/prisma/test.db-shm
+backend/prisma/test.db-wal
+
+# PID tracking file written by setup.js at startup
+.pids
+
+# Never commit secrets — use .env.example as the template
+.env
+backend/.env
+frontend/.env
+
+# Dependencies — install with npm install
+node_modules
+backend/node_modules
+frontend/node_modules
+
+# Build output — generated at deploy time
+dist
+backend/dist
+frontend/dist
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
+
+# Logs written by the dev server
+backend/logs/
+
+# Coverage reports
+coverage
+backend/coverage
+frontend/coverage
